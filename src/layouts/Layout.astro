@@ -15,7 +15,11 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Always emit the apex canonical (never www / preview hosts), with trailing slash
+const pathname = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(pathname === '//' ? '/' : pathname, Astro.site);
 const siteName = 'bigballs.ooo';
 const ogImage = image;
 ---
@@ -32,7 +36,7 @@ const ogImage = image;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={canonicalURL.href} />
 
     <!-- Icons -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -46,7 +50,7 @@ const ogImage = image;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={siteName} />
@@ -69,13 +73,13 @@ const ogImage = image;
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": siteName,
-      "url": "https://bigballs.ooo",
+      "url": canonicalURL.href,
       "description": description || "BigBalls.ooo",
       "image": ogImage,
       "publisher": {
         "@type": "Organization",
         "name": "BigBalls.ooo",
-        "url": "https://bigballs.ooo",
+        "url": canonicalURL.href,
         "email": "sales@desertrich.com"
       }
     })} />

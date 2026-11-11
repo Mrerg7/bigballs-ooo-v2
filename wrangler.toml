@@ -1,9 +1,16 @@
-# Cloudflare Workers Static Assets — pure static site
-# No Worker script / no adapter required
+# Cloudflare Workers Static Assets + host-canonicalization Worker
 name = "bigballs-ooo-v2"
+main = "src/worker.ts"
 compatibility_date = "2026-08-11"
+upload_source_maps = true
 
 [assets]
 directory = "./dist"
-# Optional: handle SPA-style 404s if needed later
-# not_found_handling = "404-page"
+binding = "ASSETS"
+# Run Worker first so www → apex 301 happens before static HTML is served
+run_worker_first = true
+# Prefer trailing-slash URLs to match the canonical (https://bigballs.ooo/)
+html_handling = "force-trailing-slash"
+
+[observability]
+enabled = true

@@ -45,12 +45,15 @@ No Worker script or `@astrojs/cloudflare` adapter is required.
 
 ## Domain
 
-Production target: **https://bigballs.ooo**
+Production target (canonical host): **https://bigballs.ooo**
+
+`www.bigballs.ooo` (and other non-canonical hosts) permanently **301** to the apex via `src/worker.ts`, so Search Console does not classify www URLs as “Alternate page with proper canonical tag.”
 
 CTA routes to: `sales@desertrich.com`
 
 ## Notes
 
-- Fully static, edge-cached via Cloudflare.
+- Static assets + thin Worker for host canonicalization (`run_worker_first`).
 - Mobile-first, full-viewport Stream hero with atmospheric fades, vignette, grain, and subtle drift.
 - No body copy — visual + single acquisition CTA + required disclaimer footer.
+- `robots.txt` + Astro sitemap (`sitemap-index.xml`) point only at the apex host.
