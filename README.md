@@ -34,14 +34,9 @@ npm run deploy
 npx wrangler deploy
 ```
 
-`wrangler.toml` is configured for assets-only:
+`wrangler.toml` serves `./dist` via Static Assets and runs `src/worker.ts` first (`run_worker_first`) so non-canonical hosts 301 to `https://bigballs.ooo`.
 
-```toml
-[assets]
-directory = "./dist"
-```
-
-No Worker script or `@astrojs/cloudflare` adapter is required.
+Workers Builds should deploy on push to `main`. If a build fails with a deleted/rolled build token, refresh the token under the Worker’s Builds settings, then retry the build (or run `npm run deploy` locally).
 
 ## Domain
 
